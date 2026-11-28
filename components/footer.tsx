@@ -1,115 +1,164 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, X } from "lucide-react"
+import { ChevronDown, X, Phone, Mail, MapPin, Instagram, Facebook, X as XIcon } from "lucide-react"
+
+const contacts = [
+  {
+    name: "Njeri Njau",
+    phone: "0725260264",
+  },
+  {
+    name: "Cyrus Kagotho Muigai",
+    phone: "0722134020",
+  },
+]
+
+const socialLinks = [
+  { name: "Instagram", href: "https://instagram.com", icon: <Instagram className="w-5 h-5" /> },
+  { name: "Facebook", href: "https://facebook.com", icon: <Facebook className="w-5 h-5" /> },
+  { name: "X (Twitter)", href: "https://x.com", icon: <XIcon className="w-5 h-5" /> },
+  { name: "YouTube", href: "https://youtube.com", icon: <X className="w-5 h-5" /> },
+]
 
 export function Footer() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false)
 
-  const contacts = [
-    {
-      name: "Njeri Njau",
-      phone: "0725260264",
-    },
-    {
-      name: "Cyrus Kagotho Muigai",
-      phone: "0722134020",
-    },
-  ]
-
   const openWhatsApp = (phone: string) => {
-    // Format the phone number for WhatsApp (add country code if needed)
     const formattedPhone = phone.startsWith("+") ? phone : `+254${phone.substring(1)}`
     window.open(`https://wa.me/${formattedPhone}`, "_blank")
     setIsContactModalOpen(false)
   }
 
   return (
-    <footer id="contact" className="bg-green-50 dark:bg-green-900 py-12">
-      <div className="container px-4 md:px-6 mx-auto flex flex-col items-center">
-        <div className="max-w-3xl text-center">
-          <h2 className="text-2xl md:text-3xl font-bold font-serif mb-6 text-green-800 dark:text-green-300">
-            Contact Us
-          </h2>
+    <footer id="contact" className="relative bg-green-950 dark:bg-green-950 py-16 md:py-24 overflow-hidden">
+      {/* Top decorative glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] rounded-full bg-green-500/10 blur-[100px]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,_transparent_0%,_hsl(var(--background))_60%)]" pointer-events="none" />
 
-          <div className="flex flex-col items-center justify-center mb-8">
-            <button
-              onClick={() => setIsContactModalOpen(true)}
-              className="flex items-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="w-5 h-5"
-              >
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-              </svg>
-              Chat on WhatsApp
-              <ChevronDown className="w-4 h-4" />
-            </button>
-
-            {/* Contact information */}
-            <div className="mt-6 space-y-2">
-              {contacts.map((contact, index) => (
-                <p key={index} className="text-green-700 dark:text-green-200">
-                  {contact.name}: {contact.phone}
-                </p>
+      <div className="container px-4 md:px-6 mx-auto relative z-10">
+        <div className="grid md:grid-cols-4 gap-12 md:gap-16 mb-14">
+          {/* Brand */}
+          <div className="col-span-1 md:col-span-1">
+            <div className="flex items-center gap-2.5 mb-6">
+              <div className="relative w-8 h-8">
+                <div className="absolute inset-0 rounded-full bg-green-500/20"></div>
+                <div className="relative flex items-center justify-center w-full h-full">
+                  <div className="w-4 h-4 bg-green-400 rounded-sm rotate-45"></div>
+                </div>
+              </div>
+              <span className="font-serif text-lg font-bold tracking-tight text-green-300">
+                Zuberi Fresh
+              </span>
+            </div>
+            <p className="text-green-400/70 text-sm leading-relaxed max-w-xs">
+              Premium vegetables and fruits grown with care using sustainable farming practices.
+            </p>
+            <div className="flex gap-3 mt-6">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-green-900/50 flex items-center justify-center text-green-400 hover:bg-green-500 hover:text-white transition-all group"
+                >
+                  {social.icon}
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Contact selection modal */}
-          {isContactModalOpen && (
-            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-              <div className="bg-white dark:bg-green-900 rounded-lg shadow-lg p-6 max-w-sm w-full mx-4">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="text-xl font-semibold text-green-800 dark:text-green-300">Select a contact</h3>
-                  <button
-                    onClick={() => setIsContactModalOpen(false)}
-                    className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-                <div className="space-y-3">
-                  {contacts.map((contact, index) => (
-                    <button
-                      key={index}
-                      onClick={() => openWhatsApp(contact.phone)}
-                      className="w-full text-left p-3 rounded-md hover:bg-green-100 dark:hover:bg-green-800 transition-colors flex justify-between items-center"
-                    >
-                      <div>
-                        <p className="font-medium text-green-800 dark:text-green-300">{contact.name}</p>
-                        <p className="text-sm text-green-600 dark:text-green-400">{contact.phone}</p>
-                      </div>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="w-5 h-5 text-green-600 dark:text-green-400"
+          {/* Contact */}
+          <div>
+            <h3 className="text-white font-semibold font-serif mb-6 text-lg">Contact</h3>
+            <div className="space-y-4">
+              {contacts.map((contact, index) => (
+                <div key={index} className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-green-900/50 flex items-center justify-center text-green-400 mt-0.5">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-green-300 text-sm font-medium">{contact.name}</p>
+                    <p className="text-green-400/70 text-sm">
+                      <a
+                        href={`https://wa.me/+254${contact.phone.substring(1)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-white underline underline-offset-2 transition-colors"
+                        onClick={() => openWhatsApp(contact.phone)}
                       >
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                      </svg>
-                    </button>
-                  ))}
+                        {contact.phone}
+                      </a>
+                    </p>
+                  </div>
                 </div>
+              ))}
+              <div className="flex items-start gap-3 mt-2">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-green-900/50 flex items-center justify-center text-green-400 mt-0.5">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <p className="text-green-400/70 text-sm">Kambiti, Murang'a County, Kenya</p>
               </div>
             </div>
-          )}
+          </div>
 
-          <div className="border-t border-green-200 dark:border-green-800 pt-6">
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
+          {/* Quick links */}
+          <div>
+            <h3 className="text-white font-semibold font-serif mb-6 text-lg">Quick Links</h3>
+            <div className="space-y-3">
+              {[
+                { label: "About", href: "#about" },
+                { label: "Products", href: "#products" },
+                { label: "Services", href: "#services" },
+                { label: "Proprietors", href: "#proprietors" },
+              ].map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="text-green-400/70 text-sm hover:text-green-300 transition-colors underline underline-offset-4"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Newsletter */}
+          <div>
+            <h3 className="text-white font-semibold font-serif mb-6 text-lg">Join Our List</h3>
+            <p className="text-green-400/70 text-sm mb-4">
+              Get farm updates and seasonal offers.
+            </p>
+            <form className="flex flex-col sm:flex-row gap-2" onSubmit={(e) => e.preventDefault()}>
+              <input
+                type="email"
+                placeholder="you@example.com"
+                className="flex-1 px-4 py-3 rounded-xl bg-green-900/50 border border-green-800/50 text-sm text-white placeholder-green-500/50 focus:outline-none focus:ring-2 focus:ring-green-500/50 transition-all"
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 bg-green-500 hover:bg-green-400 text-white rounded-xl font-medium text-sm transition-all shadow-lg shadow-green-500/25 hover:-translate-y-0.5"
+              >
+                Join
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div className="border-t border-green-800/50 pt-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-green-400/60 text-sm">
               &copy; {new Date().getFullYear()} Zuberi Fresh Farm. All rights reserved.
             </p>
+            <div className="flex items-center gap-4 text-xs text-green-500/60">
+              <a href="/" className="hover:text-green-300 transition-colors">Privacy</a>
+              <span className="w-px h-3 bg-green-800/50 mx-1" aria-hidden="true" />
+              <a href="/" className="hover:text-green-300 transition-colors">Terms</a>
+            </div>
           </div>
         </div>
       </div>
     </footer>
   )
 }
-

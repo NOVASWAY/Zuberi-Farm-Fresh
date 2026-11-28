@@ -70,10 +70,33 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: 0 },
         },
+        "mesh-move": {
+          "0%": { backgroundPosition: "0% 0%, 100% 100%, 50% 0%" },
+          "50%": { backgroundPosition: "100% 100%, 0% 0%, 100% 100%" },
+          "100%": { backgroundPosition: "0% 0%, 100% 100%, 50% 0%" },
+        },
+        drift: {
+          "0%": { transform: "translate(0, 0) scale(1)" },
+          "33%": { transform: "translate(20px, -30px) scale(1.05)" },
+          "66%": { transform: "translate(-10px, 20px) scale(0.95)" },
+          "100%": { transform: "translate(0, 0) scale(1)" },
+        },
+        float: {
+          "0%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-14px)" },
+          "100%": { transform: "translateY(0)" },
+        },
+        "float-reverse": {
+          "0%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(12px)" },
+          "100%": { transform: "translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        float: "float 6s ease-in-out infinite",
+        "float-reverse": "float-reverse 7s ease-in-out infinite",
       },
     },
   },
