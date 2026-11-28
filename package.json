@@ -5,6 +5,9 @@
   "engines": {
     "node": ">=20.9.0"
   },
+  "overrides": {
+    "picomatch": "^4.0.7"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
