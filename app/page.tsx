@@ -9,17 +9,19 @@ import { BackgroundEffects } from "@/components/BackgroundEffects"
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="relative isolate min-h-screen">
       <BackgroundEffects />
-      <Navbar />
-      <main className="flex-grow flex flex-col">
-        <Hero />
-        <About />
-        <Proprietors />
-        <Products />
-        <Services />
-      </main>
-      <Footer />
+      <div className="relative z-10 flex min-h-screen flex-col text-foreground">
+        <Navbar />
+        <main className="flex-grow flex flex-col">
+          <Hero />
+          <About />
+          <Proprietors />
+          <Products />
+          <Services />
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }

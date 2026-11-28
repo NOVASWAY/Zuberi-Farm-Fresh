@@ -4,76 +4,81 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 42 40% 96%;
+    --foreground: 148 25% 15%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 44 38% 99%;
+    --card-foreground: 148 25% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 44 38% 99%;
+    --popover-foreground: 148 25% 15%;
 
-    --primary: 142.1 76.2% 36.3%;
-    --primary-foreground: 355.7 100% 97.3%;
+    --primary: 145 42% 29%;
+    --primary-foreground: 42 40% 96%;
 
-    --secondary: 142.1 76.2% 96.3%;
-    --secondary-foreground: 142.1 76.2% 36.3%;
+    --secondary: 92 25% 89%;
+    --secondary-foreground: 148 25% 18%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 38 27% 91%;
+    --muted-foreground: 145 12% 38%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 16 52% 64%;
+    --accent-foreground: 20 40% 15%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 142.1 76.2% 90.3%;
-    --input: 142.1 76.2% 90.3%;
-    --ring: 142.1 76.2% 36.3%;
+    --border: 39 19% 83%;
+    --input: 39 19% 83%;
+    --ring: 145 42% 34%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    /* Farm accent palette */
-    --farm-green: 142 76% 36%;
-    --farm-green-glow: 142 76% 55%;
-    --farm-amber: 45 93% 57%;
-    --farm-earth: 25 40% 30%;
+    --farm-green: 145 42% 29%;
+    --farm-green-glow: 126 35% 45%;
+    --farm-amber: 39 70% 63%;
+    --farm-earth: 22 28% 31%;
+    --farm-sage: 95 28% 82%;
+    --farm-clay: 16 52% 64%;
+    --farm-forest: 148 27% 10%;
   }
 
   .dark {
-    --background: 142.1 76.2% 6%;
-    --foreground: 210 40% 98%;
+    --background: 148 26% 8%;
+    --foreground: 42 34% 94%;
 
-    --card: 142.1 76.2% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 148 22% 11%;
+    --card-foreground: 42 34% 94%;
 
-    --popover: 142.1 76.2% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 148 22% 11%;
+    --popover-foreground: 42 34% 94%;
 
-    --primary: 142.1 76.2% 46.3%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 137 38% 56%;
+    --primary-foreground: 148 29% 10%;
 
-    --secondary: 142.1 76.2% 16.3%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 145 21% 17%;
+    --secondary-foreground: 42 34% 92%;
 
-    --muted: 217.2 32.7% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 145 17% 15%;
+    --muted-foreground: 140 12% 68%;
 
-    --accent: 142.1 76.2% 16.3%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 19 42% 26%;
+    --accent-foreground: 42 35% 93%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 58% 39%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 142.1 76.2% 15%;
-    --input: 142.1 76.2% 15%;
-    --ring: 142.1 76.2% 46.3%;
+    --border: 145 16% 20%;
+    --input: 145 16% 20%;
+    --ring: 137 38% 56%;
 
-    --farm-green: 142 76% 46%;
-    --farm-green-glow: 142 76% 60%;
-    --farm-amber: 45 93% 62%;
-    --farm-earth: 25 40% 35%;
+    --farm-green: 137 38% 56%;
+    --farm-green-glow: 129 38% 61%;
+    --farm-amber: 39 76% 67%;
+    --farm-earth: 24 24% 39%;
+    --farm-sage: 95 22% 48%;
+    --farm-clay: 16 42% 53%;
+    --farm-forest: 148 27% 10%;
   }
 }
 
@@ -82,7 +87,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-green-200/50 dark:selection:bg-green-800/50;
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 dark:selection:bg-primary/30;
     overflow-x: hidden;
   }
   html {
@@ -102,134 +107,151 @@
   }
 }
 
-/* ============ Background effects ============ */
-.mesh-gradient {
+/* ============ Botanical background effects ============ */
+.farm-atmosphere {
   position: fixed;
   inset: 0;
-  z-index: -1;
-  width: 100vw;
-  height: 100dvh;
+  z-index: 0;
   overflow: hidden;
-  background: radial-gradient(
-      at 0% 0%,
-      hsla(var(--farm-green-glow) / 0.15) 0px,
-      transparent 50%
-    ),
-    radial-gradient(
-      at 100% 100%,
-      hsla(var(--farm-amber) / 0.10) 0px,
-      transparent 50%
-    ),
-    radial-gradient(
-      at 50% 0%,
-      hsla(200 60% 60% / 0.08) 0px,
-      transparent 50%
-    );
-  background-size: 200% 200%, 200% 200%, 200% 200%;
-  animation: mesh-move 20s ease-in-out infinite;
-}
-
-.dark .mesh-gradient {
-  background: radial-gradient(
-      at 0% 0%,
-      hsla(var(--farm-green-glow) / 0.25) 0px,
-      transparent 50%
-    ),
-    radial-gradient(
-      at 100% 100%,
-      hsla(var(--farm-amber) / 0.15) 0px,
-      transparent 50%
-    ),
-    radial-gradient(
-      at 50% 0%,
-      hsla(200 60% 50% / 0.10) 0px,
-      transparent 50%
-    );
+  pointer-events: none;
   background-color: hsl(var(--background));
 }
 
-.blob {
-  position: fixed;
-  z-index: -1;
-  filter: blur(80px);
-  opacity: 0.45;
+.farm-atmosphere__wash {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse at 13% 18%, hsl(var(--farm-sage) / 0.32), transparent 38%),
+    radial-gradient(ellipse at 88% 72%, hsl(var(--farm-amber) / 0.16), transparent 35%),
+    radial-gradient(ellipse at 76% 8%, hsl(var(--farm-clay) / 0.1), transparent 30%);
+  animation: ambient-shift 34s ease-in-out infinite alternate;
+}
+
+.farm-atmosphere__contours {
+  position: absolute;
+  inset: 0;
+  opacity: 0.46;
+  background-image:
+    repeating-radial-gradient(ellipse at 92% 8%, transparent 0 25px, hsl(var(--farm-green) / 0.09) 26px 27px, transparent 28px 49px),
+    repeating-radial-gradient(ellipse at 3% 92%, transparent 0 33px, hsl(var(--farm-clay) / 0.08) 34px 35px, transparent 36px 60px);
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 72%, transparent);
+}
+
+.farm-atmosphere__sun {
+  position: absolute;
+  top: 43%;
+  left: -17rem;
+  width: clamp(25rem, 48vw, 52rem);
+  aspect-ratio: 1;
+  border: 1px solid hsl(var(--farm-amber) / 0.15);
   border-radius: 50%;
-  will-change: transform;
+  box-shadow:
+    0 0 0 28px hsl(var(--farm-amber) / 0.045),
+    0 0 0 74px hsl(var(--farm-amber) / 0.035),
+    0 0 0 132px hsl(var(--farm-green) / 0.025);
 }
 
-.blob-1 {
-  width: 600px;
-  height: 600px;
-  top: -10%;
-  left: -10%;
-  background: hsl(var(--farm-green-glow));
-  animation: drift 24s ease-in-out infinite alternate;
-}
-.blob-2 {
-  width: 500px;
-  height: 500px;
-  bottom: -10%;
-  right: -10%;
-  background: hsl(var(--farm-amber));
-  animation: drift 20s ease-in-out infinite alternate-reverse;
-  animation-delay: -4s;
-}
-.blob-3 {
-  width: 400px;
-  height: 400px;
-  top: 30%;
-  right: 15%;
-  background: hsl(200 70% 55%);
-  animation: drift 28s ease-in-out infinite alternate;
-  animation-delay: -8s;
-}
-.blob-4 {
-  width: 300px;
-  height: 300px;
-  bottom: 20%;
-  left: 20%;
-  background: hsl(320 70% 55%);
-  animation: drift 22s ease-in-out infinite alternate;
-  animation-delay: -2s;
+.farm-atmosphere__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image: radial-gradient(hsl(var(--farm-earth) / 0.48) 0.7px, transparent 0.9px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse at 92% 12%, black, transparent 58%);
 }
 
-/* Reduce blob count/size on mobile for performance */
+.dark .farm-atmosphere__wash {
+  opacity: 0.42;
+}
+
+.dark .farm-atmosphere__contours {
+  opacity: 0.24;
+}
+
+.dark .farm-atmosphere__grain {
+  opacity: 0.07;
+  mix-blend-mode: screen;
+}
+
 @media (max-width: 768px) {
-  .blob-1,
-  .blob-2,
-  .blob-3,
-  .blob-4 {
-    display: none;
+  .farm-atmosphere__sun {
+    left: -25rem;
   }
-  .mesh-gradient {
-    height: 100vh;
+
+  .farm-atmosphere__grain {
+    background-size: 24px 24px;
   }
 }
 
-@keyframes mesh-move {
-  0% {
-    background-position: 0% 0%, 100% 100%, 50% 0%;
+@keyframes ambient-shift {
+  from {
+    transform: translate3d(-1.5%, 0, 0) scale(1);
   }
-  50% {
-    background-position: 100% 100%, 0% 0%, 100% 100%;
-  }
-  100% {
-    background-position: 0% 0%, 100% 100%, 50% 0%;
+  to {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.04);
   }
 }
 
-@keyframes drift {
-  0% {
-    transform: translate(0, 0) scale(1);
+@keyframes hero-drift {
+  from {
+    transform: scale(1.025) translate3d(0, 0, 0);
   }
-  33% {
-    transform: translate(20px, -30px) scale(1.05);
+  to {
+    transform: scale(1.065) translate3d(-0.6%, -0.3%, 0);
   }
-  66% {
-    transform: translate(-10px, 20px) scale(0.95);
+}
+
+.farm-hero__image {
+  object-position: center 53%;
+  animation: hero-drift 34s ease-in-out infinite alternate;
+}
+
+.farm-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, hsl(var(--farm-forest) / 0.9) 0%, hsl(var(--farm-forest) / 0.76) 36%, hsl(var(--farm-forest) / 0.34) 72%, hsl(var(--farm-forest) / 0.2) 100%),
+    linear-gradient(0deg, hsl(var(--farm-forest) / 0.5), transparent 36%);
+}
+
+.farm-hero__sunlight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse at 78% 18%, hsl(var(--farm-amber) / 0.24), transparent 40%);
+  mix-blend-mode: screen;
+}
+
+.farm-hero__contours {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.32;
+  background-image: repeating-radial-gradient(ellipse at 94% 12%, transparent 0 34px, hsl(42 70% 88% / 0.18) 35px 36px, transparent 37px 62px);
+  mask-image: linear-gradient(90deg, transparent 34%, black 76%);
+}
+
+.farm-hero__headline-accent {
+  color: hsl(var(--farm-amber));
+  text-wrap: balance;
+}
+
+.farm-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, hsl(var(--farm-forest) / 0.72), transparent 68%);
+}
+
+@media (max-width: 640px) {
+  .farm-hero__scrim {
+    background:
+      linear-gradient(90deg, hsl(var(--farm-forest) / 0.84), hsl(var(--farm-forest) / 0.56)),
+      linear-gradient(0deg, hsl(var(--farm-forest) / 0.48), transparent 40%);
   }
-  100% {
-    transform: translate(0, 0) scale(1);
+
+  .farm-hero__image {
+    object-position: 58% center;
   }
 }
 

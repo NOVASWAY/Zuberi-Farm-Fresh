@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 import { Leaf, CheckCircle2 } from "lucide-react"
 
@@ -38,47 +39,25 @@ export function About() {
           <div ref={ref} className={revealClass()}>
             <div className="relative">
               <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl blur opacity-30 animate-pulse" />
-              <div className="relative rounded-2xl overflow-hidden border border-green-100 dark:border-green-800/50 shadow-2xl shadow-green-500/10">
-                <div className="aspect-video bg-green-100 dark:bg-green-900/30">
-                  <svg
-                    className="w-full h-full text-green-300/40 dark:text-green-700/20"
-                    viewBox="0 0 800 450"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <defs>
-                      <pattern
-                        id="field"
-                        x="0"
-                        y="0"
-                        width="60"
-                        height="60"
-                        patternUnits="userSpaceOnUse"
-                      >
-                        <path
-                          d="M60 0 L0 0 0 60"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={1}
-                        />
-                        <circle
-                          cx="30"
-                          cy="30"
-                          r="4"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={1}
-                        />
-                      </pattern>
-                    </defs>
-                    <rect width="800" height="450" fill="url(#field)" />
-                  </svg>
+              <div className="relative overflow-hidden rounded-2xl border border-green-100 shadow-2xl shadow-green-500/10 dark:border-green-800/50">
+                <div className="relative aspect-video bg-green-100 dark:bg-green-900/30">
+                  <Image
+                    src="/images/zuberi-harvest.png"
+                    alt="Fresh leafy vegetables and herbs being gathered into a woven basket."
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                  <div className="farm-photo-overlay" aria-hidden="true" />
+                  <span className="absolute bottom-5 left-5 z-10 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                    From our fields
+                  </span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col space-y-6" ref={ref} className={revealClass("reveal-delay-1")}>
+          <div ref={ref} className={revealClass("reveal-delay-1 flex flex-col gap-6")}>
             <span className="inline-flex items-center gap-2 rounded-full bg-green-50/80 dark:bg-green-900/30 px-4 py-1.5 text-xs font-semibold tracking-wide text-green-700 dark:text-green-300 border border-green-100/50 dark:border-green-800/30 backdrop-blur-sm">
               <Leaf className="w-3 h-3" />
               Our Story
@@ -93,7 +72,7 @@ export function About() {
               every harvest reflects our commitment to freshness, flavor, and the land we steward.
             </p>
 
-            <div className="space-y-4 pt-4">
+            <div className="flex flex-col gap-4 pt-4">
               {values.map((item, i) => (
                 <div
                   key={item.title}

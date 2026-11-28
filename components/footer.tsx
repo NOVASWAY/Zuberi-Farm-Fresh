@@ -34,7 +34,7 @@ export function Footer() {
     <footer id="contact" className="relative bg-green-950 dark:bg-green-950 py-16 md:py-24 overflow-hidden">
       {/* Top decorative glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] rounded-full bg-green-500/10 blur-[100px]" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,_transparent_0%,_hsl(var(--background))_60%)]" pointer-events="none" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,_transparent_0%,_hsl(var(--background))_60%)]" aria-hidden="true" />
 
       <div className="container px-4 md:px-6 mx-auto relative z-10">
         <div className="grid md:grid-cols-4 gap-12 md:gap-16 mb-14">
