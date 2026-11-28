@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
           cache: 'npm'
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -37,8 +37,6 @@ jobs:
       - name: Build with Next.js
         run: |
           echo "Starting Next.js build..."
-          echo "Checking productCategories import before build..."
-          node -e "const { productCategories } = require('./lib/product-data.ts'); console.log('Categories:', productCategories.map(c => c.id).join(', '));" 2>&1 || echo "Could not check categories (expected if TypeScript)"
           npm run build 2>&1 | tee build.log
           echo ""
           echo "=== BUILD LOG ANALYSIS ==="
